@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 28
-  productGUID: 8f7b36e7740dd754a9753599f57bae70
+  productGUID: 99931d3e7a19fd54c84e5e01424f2802
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -801,10 +801,10 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: f1742819-5216-401a-912e-2e1c65fadff8
+  cloudProjectId: fb8c8fdc-0796-49f8-bde6-d16c99d017b0
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: TheOtherMirror
+  projectName: TheOtherMirror 2025-12-22_02-04-24
   organizationId: kanekokanata613
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
