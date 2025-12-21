@@ -4,6 +4,7 @@ public class Player : InGameObject
 {
     [SerializeField] private float speed = 0.01f;
     [SerializeField] private InGameCamera cam;
+    [SerializeField] private ItemBag bag;
 
     private enum PlayerState{
         Walk,
@@ -45,6 +46,13 @@ public class Player : InGameObject
         EventTrigger trigger = collision.gameObject.GetComponent<EventTrigger>();
         if(trigger != null){
             trigger.TriggerInvoke();
+            return;
+        }
+        Item item = collision.gameObject.GetComponent<Item>();
+        if (item != null)
+        {
+            bag.StoreItem(item);
+            return;
         }
     }
 }
