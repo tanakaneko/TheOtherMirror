@@ -15,34 +15,39 @@ public class InGameController : MonoBehaviour
     InGameState state;
 
     [SerializeField] private List<InGameObject> objs;
+
+    [SerializeField] EventTrigger loadTrigger;
+    [SerializeField] EventTrigger mirrorTrigger;
+
+    [SerializeField] MirrorMovieController mirrormov;
    
     void Start()
     {
-        objs = new List<InGameObject>();
+        if(objs == null)objs = new List<InGameObject>();
         state = InGameState.Home;
-        ChangeState(InGameState.Mirror); // ほんとは、当たり判定でやる（これは仮置き）
+        loadTrigger.onTrigger += () => ChangeState(InGameState.Load);
+        mirrorTrigger.onTrigger += () => ChangeState(InGameState.Mirror);
+        mirrormov.onEnd += () => End();
+        //ChangeState(InGameState.Mirror); // ほんとは、当たり判定でやる（これは仮置き）
     }
 
     
     private void ChangeState(InGameState newState)
     {
         state = newState;
-        End(); // 仮置き（ほんとはミラーのもろもろ終了後に呼ぶ）
-        foreach (InGameObject obj in objs){
-            switch(newState){
-                case InGameState.Home:
-                    obj.OnHome();
-                    break;
-                case InGameState.GameOver:
-                    obj.OnGameOver();
-                    break;
-                case InGameState.Mirror:
-                    obj.OnMirror();
-                    break;
-                case InGameState.Load:
-                    obj.OnLoad();
-                    break;
-            }
+        switch(newState){
+            case InGameState.Home:
+                objs.ForEach((obj) => obj.OnHome());
+                break;
+            case InGameState.GameOver:
+                objs.ForEach((obj) => obj.OnGameOver());
+                break;
+            case InGameState.Mirror:
+                objs.ForEach((obj) => obj.OnMirror());
+                break;
+            case InGameState.Load:
+                objs.ForEach((obj) => obj.OnLoad());   
+                break;
         }
     }
 
