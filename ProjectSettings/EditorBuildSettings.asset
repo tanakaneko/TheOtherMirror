@@ -12,8 +12,17 @@ EditorBuildSettings:
     path: Assets/Scenes/Title.unity
     guid: 5e7e9ed11cc18ff4caa44d8b47664178
   - enabled: 1
+    path: Assets/Scenes/Opening.unity
+    guid: 770e33c97f5df8644a35b5a95a11a3c3
+  - enabled: 1
     path: Assets/Scenes/InGame.unity
     guid: ad932e00a30fd194fb68403f3374191d
+  - enabled: 1
+    path: Assets/Scenes/TwinGame.unity
+    guid: 87de6642a85b12f4fa90d183ed25e05b
+  - enabled: 1
+    path: Assets/Scenes/Ending.unity
+    guid: ac47f792990d71f489567e61e2568b30
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3590b91b4603b465dbb4216d601bff33, type: 3}
   m_UseUCBPForAssetBundles: 0
