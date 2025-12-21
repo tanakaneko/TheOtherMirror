@@ -6,6 +6,6 @@ public class TitleManager : MonoBehaviour
 
     private void Start()
     {
-        startUI.onClick += () => LoadSceneManager.Instance.Loadingame();
+        startUI.onClick += () => LoadSceneManager.Instance.LoadOpening();
     }
 }
