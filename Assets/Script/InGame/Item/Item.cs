@@ -8,6 +8,7 @@ public abstract class Item : MonoBehaviour,
     
     public event Action onGrab;
     public event Action onCancelGrab;
+    public event Action onDrop;
 
     // 揺れるアニメーション用
     [SerializeField] private float moveDistance = 0.2f;
@@ -19,6 +20,7 @@ public abstract class Item : MonoBehaviour,
     private Vector3 _originalScale;
 
     public bool isGrab { get; private set; }
+    public bool isReactor { get; set; }
 
     private enum ItemState{
         OnLoad,
@@ -129,8 +131,13 @@ public abstract class Item : MonoBehaviour,
         // オブジェクトの現在地とマウス位置の差（オフセット）を計算
         offset = transform.position - mouseWorldPos;
 
+        if (isReactor) {
+            onDrop?.Invoke(); 
+        }
+        else{
         // もしなにもないとこで離したら
-        onCancelGrab?.Invoke();
+            onCancelGrab?.Invoke();
+        }
     }
 
     private Vector3 GetMouseWorldPosition()

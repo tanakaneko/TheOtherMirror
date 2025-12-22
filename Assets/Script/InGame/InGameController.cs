@@ -18,6 +18,7 @@ public class InGameController : MonoBehaviour
 
     [SerializeField] EventTrigger loadTrigger;
     [SerializeField] EventTrigger mirrorTrigger;
+    [SerializeField] List<EventTrigger> gameOverTriggers;
 
     [SerializeField] MirrorMovieController mirrormov;
    
@@ -27,6 +28,7 @@ public class InGameController : MonoBehaviour
         state = InGameState.Home;
         loadTrigger.onTrigger += () => ChangeState(InGameState.Load);
         mirrorTrigger.onTrigger += () => ChangeState(InGameState.Mirror);
+        gameOverTriggers.ForEach((trigger) => trigger.onTrigger += () => ChangeState(InGameState.GameOver));
         mirrormov.onEnd += () => End();
         //ChangeState(InGameState.Mirror); // ほんとは、当たり判定でやる（これは仮置き）
     }

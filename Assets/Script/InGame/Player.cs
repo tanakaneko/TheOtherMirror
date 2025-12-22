@@ -31,6 +31,11 @@ public class Player : InGameObject
         //state = PlayerState.Stop;
     }
 
+    public override void OnGameOver()
+    {
+        state = PlayerState.Stop;
+    }
+
     public void Update()
     {
         if(state == PlayerState.Walk)
