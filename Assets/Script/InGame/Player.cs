@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Player : InGameObject
 {
-    [SerializeField] private float speed = 0.01f;
+    [SerializeField] private float speed = 0.001f;
     [SerializeField] private InGameCamera cam;
     [SerializeField] private ItemBag bag;
 
@@ -51,6 +51,7 @@ public class Player : InGameObject
         Item item = collision.gameObject.GetComponent<Item>();
         if (item != null)
         {
+            if (item.isGrab) return;
             bag.StoreItem(item);
             return;
         }
