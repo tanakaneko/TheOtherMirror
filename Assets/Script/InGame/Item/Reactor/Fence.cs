@@ -11,7 +11,7 @@ public class Fence : ItemReactor
         brokenObj.SetActive(false);
     }
 
-    public override void GetItem(Item item)
+    public override void DropItem(Item item)
     {
         // フェンスが壊れて通れるようになる（Collider無効）
         Destroy(item.gameObject);

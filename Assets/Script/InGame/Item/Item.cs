@@ -6,9 +6,10 @@ using UnityEngine.EventSystems;
 public abstract class Item : MonoBehaviour, 
     IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler{
     
+    // boolでboxに戻るか決めれる
     public event Action onGrab;
     public event Action onCancelGrab;
-    public event Action onDrop;
+    public event Action<bool> onDrop;
 
     // 揺れるアニメーション用
     [SerializeField] private float moveDistance = 0.2f;
@@ -21,6 +22,10 @@ public abstract class Item : MonoBehaviour,
 
     public bool isGrab { get; private set; }
     public bool isReactor { get; set; }
+
+    public bool isMirror{  get; set; }
+
+    public bool isBack{  get; set; }
 
     private enum ItemState{
         OnLoad,
@@ -35,6 +40,7 @@ public abstract class Item : MonoBehaviour,
 
     private void Start()
     {
+        isBack = false;
         _floatingTween = transform.DOLocalMoveY(transform.localPosition.y + moveDistance, duration)
             .SetEase(Ease.InOutSine)
             .SetLoops(-1, LoopType.Yoyo)
@@ -52,10 +58,18 @@ public abstract class Item : MonoBehaviour,
         }
     }
 
+    public void CopyInit(){
+        isMirror = true;
+        ChangeState(ItemState.OnBag);
+        _originalScale = transform.localScale;
+        offset = Vector3.zero;
+    }
+
     public void SetPosition(Vector2 pos){
         _floatingTween?.Kill();
         transform.position = pos;
         ChangeState(ItemState.OnBag);
+        
     }
 
     private void ChangeState(ItemState newState){
@@ -71,6 +85,11 @@ public abstract class Item : MonoBehaviour,
                 _floatingTween.Pause();
                 break;
         }
+    }
+
+    public void CancelGrab(){
+        onCancelGrab?.Invoke();
+        isGrab = false;
     }
 
     void OnDestroy()
@@ -117,12 +136,13 @@ public abstract class Item : MonoBehaviour,
     {
         if (state != ItemState.OnBag) return;
         isGrab = true;
+        ChangeState(ItemState.OnGrab);
         onGrab?.Invoke();
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (state != ItemState.OnBag) return;
+        if (state != ItemState.OnGrab) return;
         isGrab = false;
 
         // マウスのスクリーン座標をワールド座標に変換
@@ -132,7 +152,7 @@ public abstract class Item : MonoBehaviour,
         offset = transform.position - mouseWorldPos;
 
         if (isReactor) {
-            onDrop?.Invoke(); 
+            onDrop?.Invoke(isBack); 
         }
         else{
         // もしなにもないとこで離したら

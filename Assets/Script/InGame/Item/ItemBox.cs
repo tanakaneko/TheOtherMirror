@@ -12,12 +12,19 @@ public class ItemBox : MonoBehaviour
         isLeave = false;
         item.onGrab += () => { isLeave = true; };
         item.onCancelGrab += () => { isLeave = false; };
+        item.onDrop += (isBack) => { 
+            isLeave = !isBack;
+        };
         item.SetPosition(transform.position);
     }
 
     public void Update() 
     {
         if(isFull && !isLeave){
+            if (item == null) { 
+                isFull = false;
+                return;
+            }
             item.SetPosition(transform.position);
         }
     }
