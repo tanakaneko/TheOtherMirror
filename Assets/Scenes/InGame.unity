@@ -1354,7 +1354,7 @@ GameObject:
   - component: {fileID: 706302066}
   - component: {fileID: 706302065}
   m_Layer: 0
-  m_Name: fence_0
+  m_Name: Fence
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

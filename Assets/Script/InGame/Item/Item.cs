@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Item : MonoBehaviour, 
+public abstract class Item : MonoBehaviour, 
     IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler{
     
     public event Action onGrab;
