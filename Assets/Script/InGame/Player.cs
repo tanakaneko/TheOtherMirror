@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class Player : InGameObject
 {
-    [SerializeField] private float speed = 0.01f;
+    [SerializeField] private float speed = 0.001f;
     [SerializeField] private InGameCamera cam;
+    [SerializeField] private ItemBag bag;
 
     private enum PlayerState{
         Walk,
@@ -30,6 +31,11 @@ public class Player : InGameObject
         //state = PlayerState.Stop;
     }
 
+    public override void OnGameOver()
+    {
+        state = PlayerState.Stop;
+    }
+
     public void Update()
     {
         if(state == PlayerState.Walk)
@@ -45,6 +51,14 @@ public class Player : InGameObject
         EventTrigger trigger = collision.gameObject.GetComponent<EventTrigger>();
         if(trigger != null){
             trigger.TriggerInvoke();
+            return;
+        }
+        Item item = collision.gameObject.GetComponent<Item>();
+        if (item != null)
+        {
+            if (item.isGrab) return;
+            bag.StoreItem(item);
+            return;
         }
     }
 }
