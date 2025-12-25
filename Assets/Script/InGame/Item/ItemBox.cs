@@ -14,6 +14,7 @@ public class ItemBox : MonoBehaviour
         item.onCancelGrab += () => { isLeave = false; };
         item.onDrop += (isBack) => { 
             isLeave = !isBack;
+            isFull = isBack;
         };
         item.SetPosition(transform.position);
     }
