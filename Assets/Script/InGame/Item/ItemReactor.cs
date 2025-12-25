@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 // アイテムを受け取ることができるオブジェクト
@@ -11,6 +13,8 @@ public abstract class ItemReactor : MonoBehaviour
 
     Item item = null;
 
+    private Action<bool> _drop;
+
     public void OnTriggerEnter2D(Collider2D collision)
     {
         GameObject obj = collision.gameObject;
@@ -19,7 +23,8 @@ public abstract class ItemReactor : MonoBehaviour
             item = _item;
             OnEnter(item);
             item.isReactor = IsTargetItem(item);
-            item.onDrop += (isBack) => DropItem(item);
+            _drop = (isBack) => DropItem(item);
+            item.onDrop += _drop;
         }
         
     }
@@ -32,7 +37,7 @@ public abstract class ItemReactor : MonoBehaviour
         if (item == _item) {
             OnExit(item);
             item.isReactor = false;
-            item.onDrop -= (isBack) => DropItem(item);
+            item.onDrop -= _drop;
             item = null;
         }
         
